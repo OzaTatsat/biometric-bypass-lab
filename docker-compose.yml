@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  web-portal:
+    build: ./web-portal
+    container_name: shadowcorp-portal
+    ports:
+      - "80:80"
+    networks:
+      - public_net
+    depends_on:
+      - api-gateway
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: shadowcorp-gateway
+    ports:
+      - "5000:5000"
+    networks:
+      - public_net
+      - internal_net
+
+  ml-backend:
+    build: ./ml-backend
+    container_name: shadowcorp-ml-inference
+   
+    networks:
+      - internal_net
+
+networks:
+  public_net:
+    driver: bridge
+  internal_net:
+    driver: bridge
+    internal: true 
